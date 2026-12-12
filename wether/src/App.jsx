@@ -10,7 +10,6 @@ import thunderstormIcon from "./assets/thunderstorm.png";
 import humidityIcon from "./assets/humit..png"
 import windIcon from "./assets/wind.png";
 import searchIcon from "./assets/search.png";
-import search from "./assets/loupe.png";
 
 const WeatherDetails = ({icon,temp,city,country,lat,log,humidity,wind}) =>{
   return ( 
@@ -48,7 +47,7 @@ const WeatherDetails = ({icon,temp,city,country,lat,log,humidity,wind}) =>{
         className="windicon"></img>
         <div className="data">
           <div className="wind-percent">{wind} km/h</div>
-          <div className="text">Humidity</div>
+          <div className="text">Wind Speed</div>
         </div>
       </div>
     </div>
@@ -58,7 +57,7 @@ const WeatherDetails = ({icon,temp,city,country,lat,log,humidity,wind}) =>{
 }
 
 function App() {
-  let api_key = "b01b9f35c29072356bf259514cf9a827";
+  const apiKey = "b01b9f35c29072356bf259514cf9a827";
   const [text,setText] = useState("Chennai");
   const [icon,setIcon] = useState(snowIcon);
   const [temp,setTemp] = useState(0);
@@ -104,18 +103,19 @@ const weatherIconMap = {
 
 
   const search = async ()=>{
-  setLoading(true);
-  let url = `https://api.openweathermap.org/data/2.5/weather?q=${text}&appid=${api_key}&units=metric`;
+  const cityName = text.trim();
+  if (!cityName) return;
 
+  setLoading(true);
+  const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(cityName)}&appid=${apiKey}&units=metric`;
   try{
-    let res = await fetch(url);
-    let data = await res.json();
+    const res = await fetch(url);
+    const data = await res.json();
     if (data.cod === "404"){
-      console.log("City not found");
       setCityNotFound(true);
-      setLoading(false);
       return;
     }
+    if (!res.ok) throw new Error(data.message || "Unable to fetch weather data");
     setHumidity(data.main.humidity);
     setWind(data.wind.speed);
     setTemp(Math.floor(data.main.temp));
@@ -127,7 +127,8 @@ const weatherIconMap = {
     setIcon(weatherIconMap[weatherIconCode] || clearIcon);
     setCityNotFound(false);
   }catch(error){
-    console.error("An error occured:",error.message);
+    console.error("An error occurred:",error.message);
+    setCityNotFound(true);
   }finally{
     setLoading(false);
   }
@@ -150,18 +151,23 @@ const weatherIconMap = {
         <input type="text"
         className="cityInput"
         placeholder="search city" 
-        onClick={()=>search()} 
         onChange={HandleCity} onKeyDown={Handlekeydown}
         value={text}
         />
-        <div className="search-icon">
+        <button className="search-icon" type="button" onClick={search} aria-label="Search weather">
           <img src={searchIcon}
           alt="Search" />
-        </div>
+        </button>
         
       </div>
-      <WeatherDetails icon={icon} temp={temp} city={city} country={country} lat={lat} log={log}
-      humidity={humidity} wind={wind}/>
+      {loading ? (
+        <p className="status">Loading...</p>
+      ) : cityNotFound ? (
+        <p className="status">City not found</p>
+      ) : (
+        <WeatherDetails icon={icon} temp={temp} city={city} country={country} lat={lat} log={log}
+        humidity={humidity} wind={wind}/>
+      )}
 
       <p className="copyright">
         Desinged by <a href="https://www.linkedin.com/in/angelin-praisyn/">Angelin Praisy N</a>
