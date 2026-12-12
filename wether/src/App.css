@@ -15,7 +15,7 @@ body {
 }
 
 .container {
-    width: 350px;
+    min-width: 350px;
     
     padding: 20px;
     background-color:rgb(238, 216, 216);
