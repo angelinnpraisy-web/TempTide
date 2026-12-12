@@ -1,26 +1,38 @@
 
 @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
-*{
-   font-family: "Saira", sans-serif;
+* {
+    box-sizing: border-box;
+    font-family: "Saira", sans-serif;
 }
+
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
 body {
     margin: 0;
-    padding: 0;
+    padding: 16px;
     background-color: steelblue;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
+#root {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
 .container {
-    min-width: 350px;
-    
+    width: min(390px, 100%);
     padding: 20px;
-    background-color:rgb(238, 216, 216);
+    background-color: rgb(238, 216, 216);
     border-radius: 8px;
-    box-shadow: 0 4px 8px ;
+    box-shadow: 0 4px 8px;
 }
 
 
@@ -40,15 +52,20 @@ body {
 
 .cityInput {
     flex: 1;
+    min-width: 0;
     height: 30px;
     border: none;
     outline: none;
     font-size: 16px;
     padding: 10px;
 }
-.search-icon{
+.search-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
   padding:10px;
-  height: 30px;
   border: none;
   cursor: pointer;
   background-color: white;
@@ -59,7 +76,9 @@ body {
   padding: 30px 0;
 }
 .search-icon img{
-  margin-top: 3px;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
 }
 .image{
   text-align: center;
@@ -121,6 +140,7 @@ body {
 .humid{
   display:flex;
   justify-content: space-between;
+  gap: 16px;
 }
 .data-container{
   margin-top: 7px;
@@ -140,4 +160,75 @@ body {
   color:#888;
   padding: 15px;
   font-size: small;
+}
+
+@media (max-height: 700px) and (orientation: landscape) {
+  body {
+    align-items: flex-start;
+  }
+
+  .container {
+    margin: 8px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  .container {
+    padding: 16px;
+  }
+
+  .image {
+    height: 125px;
+  }
+
+  .image img {
+    margin-top: 24px;
+    width: 110px;
+    height: 110px;
+  }
+
+  .temp {
+    font-size: 28px;
+  }
+
+  .location {
+    font-size: 34px;
+  }
+
+  .cord {
+    margin: 12px 0;
+    column-gap: 24px;
+  }
+
+  .humid {
+    gap: 8px;
+  }
+
+  .copyright {
+    padding: 12px 4px 4px;
+  }
+}
+
+@media (max-width: 320px) {
+  body {
+    padding: 8px;
+  }
+
+  .container {
+    padding: 12px;
+  }
+
+  .cord,
+  .humid {
+    column-gap: 12px;
+  }
+
+  .cord div span,
+  .text {
+    font-size: 13px;
+  }
 }
