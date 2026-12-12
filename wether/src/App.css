@@ -38,10 +38,12 @@ body {
 
 .input-container {
     width: 100%;
+    height: 45px;
     display: flex;
     align-items: center;
     border: 2px solid rgb(42, 126, 165);
     border-radius: 10px;
+    background-color: #fff;
     overflow: hidden;
     box-shadow: 0 2px 5px -1px rgb(42, 85, 165);
     transition: transform 180ms ease;
@@ -53,22 +55,25 @@ body {
 .cityInput {
     flex: 1;
     min-width: 0;
-    height: auto;
+    height: 100%;
     border: none;
     outline: none;
     font-size: 16px;
     padding: 10px;
+    background-color: #fff;
 }
 .search-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
-  height: 45px;
-  padding:10px;
+  flex: 0 0 41px;
+  height: 41px;
+  margin-right: 2px;
+  padding: 8px;
   border: none;
+  border-radius: 8px;
   cursor: pointer;
-  background-color: white;
+  background-color: #fff;
 }
 .status {
   text-align: center;
